@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mening O'rganish Sayohatim — Tizimli Menejment</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --char:#161922; --charMid:#1E2436; --charL:#252D45;
+    --amber:#F0A500; --amberS:#FFB830; --cream:#F5F0E8; --creamD:#EDE7DC;
+    --white:#FFFFFF; --steel:#7B8497; --steelL:#A8B0C2;
+    --teal:#0AADA8; --rose:#E8526A; --sage:#3EB87A; --sky:#3D8EE8; --lav:#8B6FD4;
+  }
+  html { scroll-behavior: smooth; }
+  body { background:var(--char); color:var(--white); font-family:'Inter',sans-serif; overflow-x:hidden; line-height:1.6; }
+  #progress-bar { position:fixed; top:0; left:0; height:3px; background:linear-gradient(90deg,var(--amber),var(--amberS)); width:0%; z-index:9999; transition:width 0.1s linear; }
+  nav { position:fixed; top:0; left:0; right:0; z-index:1000; display:flex; align-items:center; justify-content:space-between; padding:14px 40px; background:rgba(22,25,34,0.9); backdrop-filter:blur(16px); border-bottom:1px solid rgba(240,165,0,0.15); }
+  nav .logo { font-family:'Playfair Display',serif; font-size:15px; color:var(--amber); letter-spacing:0.05em; }
+  nav .dots { display:flex; gap:8px; }
+  nav .dots a { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.2); display:block; cursor:pointer; transition:all 0.3s; }
+  nav .dots a.active, nav .dots a:hover { background:var(--amber); transform:scale(1.3); }
+
+  /* ALL SECTIONS CENTERED */
+  section {
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+    padding:110px 40px 80px; position:relative; overflow:hidden;
+  }
+  section > * { width:100%; max-width:960px; }
+  section.light { background:var(--cream); color:var(--char); }
+
+  .reveal { opacity:0; transform:translateY(40px); transition:opacity 0.7s ease,transform 0.7s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .reveal-left { opacity:0; transform:translateX(-50px); transition:opacity 0.7s ease,transform 0.7s ease; }
+  .reveal-left.visible { opacity:1; transform:translateX(0); }
+  .reveal-right { opacity:0; transform:translateX(50px); transition:opacity 0.7s ease,transform 0.7s ease; }
+  .reveal-right.visible { opacity:1; transform:translateX(0); }
+  .reveal-scale { opacity:0; transform:scale(0.85); transition:opacity 0.6s ease,transform 0.6s ease; }
+  .reveal-scale.visible { opacity:1; transform:scale(1); }
+  .delay-1{transition-delay:0.1s;} .delay-2{transition-delay:0.2s;} .delay-3{transition-delay:0.3s;}
+  .delay-4{transition-delay:0.4s;} .delay-5{transition-delay:0.5s;}
+
+  .orb { position:absolute; border-radius:50%; pointer-events:none; filter:blur(80px); }
+
+  /* HERO */
+  #hero { background:var(--char); text-align:center; }
+  #hero .hero-tag { font-size:11px; font-weight:700; letter-spacing:0.25em; color:var(--amber); text-transform:uppercase; margin-bottom:24px; display:block; }
+  #hero h1 { font-family:'Playfair Display',serif; font-size:clamp(48px,7vw,90px); line-height:1.05; font-weight:900; }
+  #hero h1 em { color:var(--amber); font-style:italic; }
+  #hero .sub { font-size:17px; color:var(--steelL); margin:20px auto 0; max-width:560px; }
+  .stats-row { display:flex; gap:24px; margin-top:48px; flex-wrap:wrap; justify-content:center; }
+  .stat-card { background:var(--charMid); border:1px solid rgba(240,165,0,0.2); border-radius:16px; padding:20px 40px; text-align:center; }
+  .stat-card .n { font-family:'Playfair Display',serif; font-size:42px; font-weight:900; color:var(--amber); line-height:1; }
+  .stat-card .l { font-size:12px; color:var(--steelL); margin-top:4px; }
+  .scroll-hint { position:absolute; bottom:32px; left:50%; transform:translateX(-50%); font-size:12px; color:var(--steelL); letter-spacing:0.1em; display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .scroll-hint .arrow { width:1px; height:40px; background:linear-gradient(180deg,var(--amber),transparent); animation:pulse-line 2s ease-in-out infinite; }
+  @keyframes pulse-line { 0%,100%{opacity:0.4;} 50%{opacity:1;} }
+
+  .sec-eyebrow { font-size:11px; font-weight:700; letter-spacing:0.25em; text-transform:uppercase; color:var(--amber); margin-bottom:12px; display:block; }
+  .sec-title { text-align: center; font-family:'Playfair Display',serif; font-size:clamp(28px,4vw,48px); font-weight:900; line-height:1.1; margin-bottom:10px; }
+  .sec-title.dark { color:var(--char); }
+  .sec-sub { font-size:15px; color:var(--steelL); max-width:640px; margin-bottom:48px; }
+  .sec-sub.dark { color:#5a6070; }
+  .accent-rule { width:48px; height:3px; background:var(--amber); border-radius:2px; margin-bottom:36px; }
+
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; }
+
+  .card { background:var(--charMid); border-radius:18px; padding:28px; border:1px solid rgba(255,255,255,0.06); }
+  .card.rose-card { background:var(--rose); color:var(--white); }
+  .card.amber-card { background:var(--amber); color:var(--char); }
+  .card.sky-card { background:var(--sky); color:var(--white); }
+  .card.sage-card { background:var(--sage); color:var(--white); }
+  .card-icon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:16px; }
+  .card h3 { font-size:15px; font-weight:700; margin-bottom:8px; }
+  .card p  { font-size:13px; line-height:1.6; opacity:0.8; }
+
+  .big-quote { background:var(--charMid); border-left:4px solid var(--amber); border-radius:16px; padding:28px 32px; }
+  .big-quote blockquote { font-family:'Playfair Display',serif; font-size:clamp(16px,2.2vw,22px); font-style:italic; line-height:1.5; color:var(--white); }
+  .big-quote .src { font-size:13px; color:var(--amber); margin-top:12px; font-weight:600; }
+
+  .ba-row { display:grid; grid-template-columns:1fr 48px 1fr; gap:0; align-items:center; margin-bottom:12px; }
+  .ba-before { background:rgba(232,82,106,0.12); border:1px solid rgba(232,82,106,0.25); border-radius:12px; padding:14px 18px; font-size:13px; color:var(--rose); }
+  .ba-after { background:rgba(62,184,122,0.12); border:1px solid rgba(62,184,122,0.25); border-radius:12px; padding:14px 18px; font-size:13px; color:var(--sage); font-weight:600; }
+  .ba-arrow { display:flex; align-items:center; justify-content:center; font-size:18px; color:var(--amber); }
+
+  .insight-chip { background:rgba(240,165,0,0.12); border:1px solid rgba(240,165,0,0.3); border-radius:12px; padding:16px 22px; font-size:14px; font-weight:600; display:flex; align-items:flex-start; gap:12px; margin-top:28px; }
+  .insight-chip.dark { background:rgba(240,165,0,0.15); color:var(--white); }
+  .insight-chip .spark { font-size:18px; flex-shrink:0; margin-top:2px; }
+
+  .tag { display:inline-block; padding:4px 12px; border-radius:20px; font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; }
+  .num-big { font-family:'Playfair Display',serif; font-size:72px; font-weight:900; color:var(--amber); line-height:1; }
+
+  .formula { background:var(--charL); border-radius:20px; padding:28px 36px; display:flex; align-items:center; flex-wrap:wrap; gap:16px; margin:28px 0; justify-content:center; }
+  .formula-part { background:var(--amber); color:var(--char); font-weight:800; font-size:15px; padding:10px 20px; border-radius:10px; }
+  .formula-op { font-size:24px; font-weight:300; color:var(--steelL); }
+
+  .insight-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .insight-item { background:var(--charMid); border-radius:16px; padding:22px; border:1px solid rgba(255,255,255,0.05); display:flex; gap:16px; align-items:flex-start; }
+  .insight-num { font-family:'Playfair Display',serif; font-size:28px; font-weight:900; color:var(--amber); flex-shrink:0; line-height:1; }
+  .insight-item p { font-size:13.5px; line-height:1.6; color:var(--steelL); }
+  .insight-item strong { color:var(--white); }
+
+  .compare-table { width:100%; border-collapse:collapse; }
+  .compare-table th { padding:12px 18px; font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; border-bottom:2px solid rgba(255,255,255,0.1); }
+  .compare-table td { padding:12px 18px; font-size:13px; border-bottom:1px solid rgba(255,255,255,0.06); vertical-align:top; }
+  .compare-table tr:hover td { background:rgba(255,255,255,0.03); }
+  .compare-table .area-col { font-weight:700; color:var(--amber); }
+  .compare-table .before-col { color:var(--rose); }
+  .compare-table .after-col { color:var(--sage); font-weight:600; }
+
+  .roadmap { display:flex; flex-direction:column; gap:0; position:relative; }
+  .roadmap::before { content:''; position:absolute; left:22px; top:0; bottom:0; width:2px; background:rgba(240,165,0,0.2); }
+  .roadmap-item { display:flex; gap:24px; align-items:flex-start; padding:16px 0; position:relative; }
+  .roadmap-dot { width:46px; height:46px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:20px; position:relative; z-index:1; border:2px solid rgba(240,165,0,0.3); background:var(--charMid); }
+  .roadmap-content { flex:1; padding-top:8px; }
+  .roadmap-content h4 { font-size:14px; font-weight:700; margin-bottom:4px; }
+  .roadmap-content p { font-size:13px; color:var(--steelL); }
+
+  .prog-item { margin-bottom:20px; }
+  .prog-label { display:flex; justify-content:space-between; margin-bottom:6px; font-size:13px; }
+  .prog-bar { height:6px; background:rgba(255,255,255,0.08); border-radius:3px; overflow:hidden; }
+  .prog-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,var(--amber),var(--amberS)); width:0%; transition:width 1.2s cubic-bezier(0.16,1,0.3,1); }
+
+  footer { background:var(--char); border-top:1px solid rgba(240,165,0,0.15); padding:40px 60px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  footer p { font-size:13px; color:var(--steelL); }
+  footer .amber { color:var(--amber); font-weight:700; }
+
+  @media (max-width:768px) {
+    section { padding:80px 20px 60px; }
+    .two-col, .three-col { grid-template-columns:1fr; }
+    .ba-row { grid-template-columns:1fr; gap:8px; }
+    .ba-arrow { display:none; }
+    nav { padding:14px 20px; }
+    footer { padding:32px 24px; }
+    .insight-grid { grid-template-columns:1fr; }
+    .formula { flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<nav>
+  <div class="logo">Tizimli Menejment · 2026</div>
+  <div class="dots" id="nav-dots">
+    <a href="#hero"></a><a href="#s2"></a><a href="#sorg"></a>
+    <a href="#s3"></a><a href="#s4"></a><a href="#s5"></a>
+    <a href="#s6"></a><a href="#s7"></a><a href="#s8"></a>
+    <a href="#s9"></a><a href="#s10"></a><a href="#s11"></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="orb" style="width:500px;height:500px;right:-100px;top:-100px;background:rgba(240,165,0,0.07)"></div>
+  <div class="orb" style="width:300px;height:300px;left:-80px;bottom:0;background:rgba(61,142,232,0.06)"></div>
+  <span class="hero-tag reveal">Tizimli Menejment Kursi · 11 Dars</span>
+  <h1 class="reveal delay-1">Tizimli <em>Menejment </em>Kursi</h1>
+  <!-- <p class="sub reveal delay-2">11 dars davomida o'zgardi dunyoqarashim, tizimim va rahbarlik uslubim. Bu — o'sha sayohatning qisqacha hisoboti.</p>
+  <div class="stats-row reveal delay-3">
+    <div class="stat-card"><div class="n">11</div><div class="l">O'tilgan dars</div></div>
+    <div class="stat-card"><div class="n">30+</div><div class="l">Yangi insight</div></div>
+    <div class="stat-card"><div class="n">∞</div><div class="l">O'zgarish imkoni</div></div>
+  </div> -->
+  <div class="scroll-hint"><span>Scroll</span><div class="arrow"></div></div>
+</section>
+
+<!-- NIMA UCHUN KELDIM -->
+<section id="s2" class="light">
+  <div class="orb" style="width:400px;height:400px;right:-80px;bottom:-80px;background:rgba(240,165,0,0.06)"></div>
+  <span class="sec-eyebrow reveal">Kurs boshida</span>
+  <h2 class="sec-title dark reveal delay-1">Men kursga nima uchun keldim?</h2>
+  <div class="accent-rule reveal delay-1"></div>
+  <div class="two-col reveal delay-2">
+    <div class="card rose-card" style="height:100%">
+      <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff;margin-bottom:16px;display:inline-block">Kursdan oldin</span>
+      <!-- <h3 style="font-size:17px;margin-bottom:16px;font-family:'Playfair Display',serif">Vaziyatim shunday edi:</h3> -->
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+        <li style="font-size:13.5px;opacity:0.92">— 5 ta xodim bor, lekin hech qanday tizim yo'q</li>
+        <li style="font-size:13.5px;opacity:0.92">— Ba'zi loyihalar minusda yakunlanar edi</li>
+        <li style="font-size:13.5px;opacity:0.92">— Ko'p narsa menga qarab turardi</li>
+        <li style="font-size:13.5px;opacity:0.92">— PM edim, lekin haqiqiy rahbar emasdim</li>
+      </ul>
+    </div>
+    <div class="card amber-card" style="height:100%">
+      <span class="tag" style="background:rgba(0,0,0,0.15);color:#1c1f2e;margin-bottom:16px;display:inline-block">Kursdan Maqsadim</span>
+      <!-- <h3 style="font-size:17px;margin-bottom:16px;font-family:'Playfair Display',serif">Kursdan nimani istardim:</h3> -->
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+        <li style="font-size:13.5px">→ Operatsion Direktor bo'lish</li>
+        <li style="font-size:13.5px">→ 15+ xodimni tizimli boshqarish</li>
+        <li style="font-size:13.5px">→ Men bo'lmasam ham tizim ishlashi</li>
+        <li style="font-size:13.5px">→ Birinchi $100k zapuskni o'z kuchim bilan boshqarish</li>
+      </ul>
+    </div>
+  </div>
+  <!-- <div class="insight-chip reveal delay-4">
+    <span class="spark">✦</span>
+    <span style="color:var(--char)">Bu kurs menga "boshqaruv" nima ekanini butunlay boshqacha ko'rsatdi — nazariya emas, amaliyot.</span>
+  </div> -->
+</section>
+
+<!-- ORG STRUKTURA -->
+<section id="sorg">
+  <div class="orb" style="width:400px;height:400px;right:-80px;top:50%;transform:translateY(-50%);background:rgba(61,142,232,0.06)"></div>
+  <!-- <span class="sec-eyebrow reveal">Elite Production</span> -->
+  <h2 class="sec-title reveal delay-1">Kompaniya ORG Strukturasi</h2>
+  <div class="accent-rule reveal delay-1"></div>
+  <p class="sec-sub reveal delay-1">Har bir rol — aniq YQM (Yakuniy Qiymatli Mahsulot) bilan. Tizim shundan boshlanadi.</p>
+  <div class="reveal delay-2" style="overflow-x:auto">
+    <div style="min-width:720px">
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <div style="background:linear-gradient(135deg,var(--amber),#d4880a);border-radius:14px;padding:14px 28px;text-align:center;min-width:260px;max-width:340px">
+          <div style="font-weight:800;font-size:15px;color:var(--char)">Expert</div>
+          <div style="font-size:11px;color:rgba(22,25,34,0.75);margin-top:4px">YQM: Bozor muammolarini hal qila oladigan o'qitish modeli</div>
+        </div>
+        <div style="width:2px;height:20px;background:rgba(240,165,0,0.3)"></div>
+        <div style="background:var(--charL);border:1px solid rgba(240,165,0,0.3);border-radius:14px;padding:14px 28px;text-align:center;min-width:280px;max-width:360px">
+          <div style="font-weight:800;font-size:15px;color:var(--amber)">Producer</div>
+          <div style="font-size:11px;color:var(--steelL);margin-top:4px">YQM: Bozorga mos zapusk modeli + pul</div>
+        </div>
+        <div style="width:2px;height:20px;background:rgba(240,165,0,0.3)"></div>
+        <div style="background:var(--charMid);border:2px solid rgba(240,165,0,0.5);border-radius:14px;padding:14px 28px;text-align:center;min-width:300px;max-width:400px">
+          <div style="font-weight:800;font-size:16px;color:var(--white)">PM | COO</div>
+          <div style="font-size:11px;color:var(--steelL);margin-top:4px">YQM: Tizimli ishlaydigan jamoa + loyihalarni muvaffaqiyatli yopish (min 80%)</div>
+        </div>
+        <div style="width:2px;height:20px;background:rgba(240,165,0,0.3)"></div>
+        <div style="display:flex;align-items:flex-start;width:100%;justify-content:center">
+          <div style="flex:1;border-top:2px solid rgba(255,255,255,0.1);border-right:2px solid rgba(255,255,255,0.1);height:20px"></div>
+          <div style="display:flex;gap:8px;align-items:flex-start">
+            <!-- PRODUCT -->
+            <div style="display:flex;flex-direction:column;align-items:center;min-width:170px">
+              <div style="width:2px;height:20px;background:rgba(61,142,232,0.5)"></div>
+              <div style="background:var(--sky);border-radius:12px;padding:10px 16px;text-align:center;width:100%"><div style="font-weight:800;font-size:13px;color:#fff">Product bo'limi</div></div>
+              <div style="width:2px;height:12px;background:rgba(61,142,232,0.3)"></div>
+              <div style="display:flex;flex-direction:column;gap:6px;width:100%">
+                <div style="background:rgba(61,142,232,0.12);border:1px solid rgba(61,142,232,0.25);border-radius:10px;padding:8px 12px"><div style="font-size:12px;font-weight:700;color:var(--sky)">Product menejer</div><div style="font-size:10px;color:var(--steelL);margin-top:3px">YQM: Sotishga tayyor natija beradigan kurs</div></div>
+                <div style="background:rgba(61,142,232,0.07);border:1px solid rgba(61,142,232,0.15);border-radius:10px;padding:8px 12px"><div style="font-size:11px;font-weight:700;color:var(--steelL)">Kurator</div><div style="font-size:10px;color:var(--steelL);margin-top:3px">O'quvchilar muvaffaqiyatli yakunlashi</div></div>
+                <div style="background:rgba(61,142,232,0.07);border:1px solid rgba(61,142,232,0.15);border-radius:10px;padding:8px 12px"><div style="font-size:11px;font-weight:700;color:var(--steelL)">Expert</div><div style="font-size:10px;color:var(--steelL);margin-top:3px">Kuchli o'quv materiallari</div></div>
+                <div style="background:rgba(61,142,232,0.07);border:1px solid rgba(61,142,232,0.15);border-radius:10px;padding:8px 12px"><div style="font-size:11px;font-weight:700;color:var(--steelL)">Metodolog</div><div style="font-size:10px;color:var(--steelL);margin-top:3px">Mos o'quv metodikasini ishlab chiqish</div></div>
+                <div style="background:rgba(61,142,232,0.07);border:1px solid rgba(61,142,232,0.15);border-radius:10px;padding:8px 12px"><div style="font-size:11px;font-weight:700;color:var(--steelL)">Sifat nazorati</div><div style="font-size:10px;color:var(--steelL);margin-top:3px">Muammo holatlarini aniqlash</div></div>
+              </div>
+            </div>
+            <!-- MARKETING -->
+            <div style="display:flex;flex-direction:column;align-items:center;min-width:170px">
+              <div style="width:2px;height:20px;background:rgba(240,165,0,0.5)"></div>
+              <div style="background:var(--amber);border-radius:12px;padding:10px 16px;text-align:center;width:100%"><div style="font-weight:800;font-size:13px;color:var(--char)">Marketing bo'limi</div></div>
+              <div style="width:2px;height:12px;background:rgba(240,165,0,0.3)"></div>
+              <div style="display:flex;flex-direction:column;gap:6px;width:100%">
+                <div style="background:rgba(240,165,0,0.12);border:1px solid rgba(240,165,0,0.25);border-radius:10px;padding:8px 12px"><div style="font-size:12px;font-weight:700;color:var(--amber)">Marketolog</div><div style="font-size:10px;color:var(--steelL);margin-top:3px">YQM: Sifatli barqaror lead oqimi</div></div>
+                <div style="background:rgba(240,165,0,0.07);border:1px solid rgba(240,165,0,0.15);border-radius:10px;padding:8px 12px"><div style="font-size:11px;font-weight:700;color:var(--steelL)">Dizayner</div></div>
+                <div style="background:rgba(240,165,0,0.07);border:1px solid rgba(240,165,0,0.15);border-radius:10px;padding:8px 12px"><div style="font-size:11px;font-weight:700;color:var(--steelL)">Saytolog</div></div>
+                <div style="background:rgba(240,165,0,0.07);border:1px solid rgba(240,165,0,0.15);border-radius:10px;padding:8px 12px"><div style="font-size:11px;font-weight:700;color:var(--steelL)">Targetolog</div></div>
+                <div style="background:rgba(240,165,0,0.07);border:1px solid rgba(240,165,0,0.15);border-radius:10px;padding:8px 12px"><div style="font-size:11px;font-weight:700;color:var(--steelL)">Progrevchi</div></div>
+              </div>
+            </div>
+            <!-- MEDIA -->
+            <div style="display:flex;flex-direction:column;align-items:center;min-width:170px">
+              <div style="width:2px;height:20px;background:rgba(139,111,212,0.5)"></div>
+              <div style="background:var(--lav);border-radius:12px;padding:10px 16px;text-align:center;width:100%"><div style="font-weight:800;font-size:13px;color:#fff">Media bo'limi</div></div>
+              <div style="width:2px;height:12px;background:rgba(139,111,212,0.3)"></div>
+              <div style="display:flex;flex-direction:column;gap:6px;width:100%">
+                <div style="background:rgba(139,111,212,0.12);border:1px solid rgba(139,111,212,0.25);border-radius:10px;padding:8px 12px"><div style="font-size:12px;font-weight:700;color:var(--lav)">Media rahbari</div><div style="font-size:10px;color:var(--steelL);margin-top:3px">YQM: Kontent orqali auditoriya</div></div>
+                <div style="background:rgba(139,111,212,0.07);border:1px solid rgba(139,111,212,0.15);border-radius:10px;padding:8px 12px"><div style="font-size:11px;font-weight:700;color:var(--steelL)">Operator</div></div>
+                <div style="background:rgba(139,111,212,0.07);border:1px solid rgba(139,111,212,0.15);border-radius:10px;padding:8px 12px"><div style="font-size:11px;font-weight:700;color:var(--steelL)">Montajor</div></div>
+              </div>
+            </div>
+            <!-- SOTUV -->
+            <div style="display:flex;flex-direction:column;align-items:center;min-width:170px">
+              <div style="width:2px;height:20px;background:rgba(62,184,122,0.5)"></div>
+              <div style="background:var(--sage);border-radius:12px;padding:10px 16px;text-align:center;width:100%"><div style="font-weight:800;font-size:13px;color:#fff">Sotuv bo'limi</div></div>
+              <div style="width:2px;height:12px;background:rgba(62,184,122,0.3)"></div>
+              <div style="display:flex;flex-direction:column;gap:6px;width:100%">
+                <div style="background:rgba(62,184,122,0.12);border:1px solid rgba(62,184,122,0.25);border-radius:10px;padding:8px 12px"><div style="font-size:12px;font-weight:700;color:var(--sage)">Sotuv rahbari</div><div style="font-size:10px;color:var(--steelL);margin-top:3px">YQM: Belgilangan sotuv KPI</div></div>
+                <div style="background:rgba(62,184,122,0.07);border:1px solid rgba(62,184,122,0.15);border-radius:10px;padding:8px 12px"><div style="font-size:11px;font-weight:700;color:var(--steelL)">Team lead</div></div>
+                <div style="background:rgba(62,184,122,0.07);border:1px solid rgba(62,184,122,0.15);border-radius:10px;padding:8px 12px"><div style="font-size:11px;font-weight:700;color:var(--steelL)">Sotuv menejeri</div></div>
+                <div style="background:rgba(62,184,122,0.07);border:1px solid rgba(62,184,122,0.15);border-radius:10px;padding:8px 12px"><div style="font-size:11px;font-weight:700;color:var(--steelL)">CRM texnik</div></div>
+                <div style="background:rgba(62,184,122,0.07);border:1px solid rgba(62,184,122,0.15);border-radius:10px;padding:8px 12px"><div style="font-size:11px;font-weight:700;color:var(--steelL)">Auditor</div></div>
+              </div>
+            </div>
+            <!-- MOLIYA -->
+            <div style="display:flex;flex-direction:column;align-items:center;min-width:150px">
+              <div style="width:2px;height:20px;background:rgba(232,82,106,0.5)"></div>
+              <div style="background:var(--rose);border-radius:12px;padding:10px 16px;text-align:center;width:100%"><div style="font-weight:800;font-size:13px;color:#fff">Moliya</div></div>
+              <div style="width:2px;height:12px;background:rgba(232,82,106,0.3)"></div>
+              <div style="display:flex;flex-direction:column;gap:6px;width:100%">
+                <div style="background:rgba(232,82,106,0.12);border:1px solid rgba(232,82,106,0.25);border-radius:10px;padding:8px 12px"><div style="font-size:12px;font-weight:700;color:var(--rose)">Moliyachi</div><div style="font-size:10px;color:var(--steelL);margin-top:3px">YQM: To'g'ri moliyaviy hujjatlar</div></div>
+                <div style="background:rgba(232,82,106,0.07);border:1px solid rgba(232,82,106,0.15);border-radius:10px;padding:8px 12px"><div style="font-size:11px;font-weight:700;color:var(--steelL)">Bugalter</div></div>
+              </div>
+            </div>
+          </div>
+          <div style="flex:1;border-top:2px solid rgba(255,255,255,0.1);border-left:2px solid rgba(255,255,255,0.1);height:20px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="insight-chip dark reveal delay-4" style="margin-top:32px">
+    <span class="spark">✦</span>
+    <span>Har bir xodim — aniq YQM bilan. YQM aniq bo'lmasa, natija ham noaniq bo'ladi.</span>
+  </div>
+</section>
+
+<!-- RAHBAR DARSLARI -->
+<section id="s3">
+  <div class="orb" style="width:450px;height:450px;left:-100px;top:50%;transform:translateY(-50%);background:rgba(232,82,106,0.06)"></div>
+  <span class="sec-eyebrow reveal">1–2-dars</span>
+  <h2 class="sec-title reveal delay-1">Rahbar haqida fikrim o'zgardi</h2>
+  <div class="accent-rule reveal delay-1"></div>
+  <div class="reveal delay-2" style="margin-bottom:28px">
+    <div class="big-quote">
+      <blockquote>"Yaxshi rahbar — yo'qligida ham tizim ishlaydigani. Genri Ford kruiz keysi buni yaqqol isbotlab berdi."</blockquote>
+    </div>
+  </div>
+  <div class="ba-row reveal delay-2"><div class="ba-before">Rahbar = eng yaxshi mutaxassis bo'lishi kerak deb o'ylardim</div><div class="ba-arrow">→</div><div class="ba-after">Rahbar = tizim quruvchi, A nuqtadan B nuqtaga olib boruvchi</div></div>
+  <div class="ba-row reveal delay-3"><div class="ba-before">Hamma narsani o'zim nazorat qilaman — ishonchli deb bilardim</div><div class="ba-arrow">→</div><div class="ba-after">Men bo'lmasam ham tizim ishlashi kerak — bu birinchi maqsad</div></div>
+  <!-- <div class="ba-row reveal delay-4"><div class="ba-before">Xodim ishlamasa — muammo xodimda deb ayblar edim</div><div class="ba-arrow">→</div><div class="ba-after">Xodim o'sadi yoki men ularni pastga tortaman </div></div> -->
+  <div class="ba-row reveal delay-5"><div class="ba-before">Ideal sharoit bo'lsa ishlardim deb o'ylardim</div><div class="ba-arrow">→</div><div class="ba-after">Ideal sharoit bo'lmaydi — mavjud sharoitda harakat boshlayman</div></div>
+
+  <div class="three-col reveal delay-3" style="margin-top:28px">
+    <div class="card" style="border-top:3px solid var(--rose)"><div class="card-icon" style="background:rgba(232,82,106,0.15)">🚫</div><h3>Avvalgi xatolar</h3><p>O'zim bajarsam tez bo'ladi degan tushuncha. Delegatsiya qilmas edim.</p></div>
+    <div class="card" style="border-top:3px solid var(--amber)"><div class="card-icon" style="background:rgba(240,165,0,0.15)">🎯</div><h3>Yangi tushuncha</h3><p>Rahbar vazifasi: RACI, lavozim pasporti, tizim qurish.</p></div>
+    <div class="card" style="border-top:3px solid var(--sage)"><div class="card-icon" style="background:rgba(62,184,122,0.15)">✅</div><h3>Bajarildi</h3><p>ORG struktura tuzildi. Har bir xodimning YQM va lavozim pasporti bor.</p></div>
+  </div>
+
+  <!-- HR — XODIM YO'LLASH -->
+  <div class="reveal delay-4" style="margin-top:36px">
+    <div style="font-size:12px;font-weight:700;letter-spacing:0.2em;color:var(--rose);margin-bottom:16px;text-transform:uppercase">HR — Xodim Yo'llash Asosiy Tamoyillari</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
+      <div style="background:var(--charMid);border-radius:14px;padding:18px 20px;border-left:4px solid var(--amber);display:flex;gap:14px;align-items:flex-start">
+        <div style="font-size:20px;flex-shrink:0">🎯</div>
+        <div><div style="font-weight:700;color:var(--amber);font-size:13px;margin-bottom:4px">3 suhbat tamoyili</div><div style="font-size:12px;color:var(--steelL)">Qadriyatlar → Kompetensiya → Motivatsiya. Hammasi mos kelgandagina yollanadi.</div></div>
+      </div>
+      <div style="background:var(--charMid);border-radius:14px;padding:18px 20px;border-left:4px solid var(--sage);display:flex;gap:14px;align-items:flex-start">
+        <div style="font-size:20px;flex-shrink:0">📈</div>
+        <div><div style="font-weight:700;color:var(--sage);font-size:13px;margin-bottom:4px">Yangi xodim kuchliroq bo'lishi kerak</div><div style="font-size:12px;color:var(--steelL)">Har xodim yollashda avvalgisidan aqlliroq, kuchliroq xodim topish.</div></div>
+      </div>
+      <div style="background:var(--charMid);border-radius:14px;padding:18px 20px;border-left:4px solid var(--sky);display:flex;gap:14px;align-items:flex-start">
+        <div style="font-size:20px;flex-shrink:0">🧠</div>
+        <div><div style="font-weight:700;color:var(--sky);font-size:13px;margin-bottom:4px">Sizdan aqlliroqdan qo'rqmang</div><div style="font-size:12px;color:var(--steelL)">Kuchli rahbar o'zidan kuchliroq odamlar bilan ishlashdan qo'rqmaydi.</div></div>
+      </div>
+      <div style="background:var(--charMid);border-radius:14px;padding:18px 20px;border-left:4px solid var(--lav);display:flex;gap:14px;align-items:flex-start">
+        <div style="font-size:20px;flex-shrink:0">🔄</div>
+        <div><div style="font-weight:700;color:var(--lav);font-size:13px;margin-bottom:4px">Kalit lavozimlar — doimiy recruiting</div><div style="font-size:12px;color:var(--steelL)">Muhim pozitsiyalar uchun jarayon to'xtamaydi. Har doim zaxirada nomzodlar bo'lsin.</div></div>
+      </div>
+      <div style="background:var(--charMid);border-radius:14px;padding:18px 20px;border-left:4px solid var(--teal);display:flex;gap:14px;align-items:flex-start">
+        <div style="font-size:20px;flex-shrink:0">💎</div>
+        <div><div style="font-weight:700;color:var(--teal);font-size:13px;margin-bottom:4px">Qadriyatlarga mosligini tekshiring</div><div style="font-size:12px;color:var(--steelL)">Kompaniya kompasi — qadriyatlar. Ularga mos kelmagan xodim tizimni buzadi.</div></div>
+      </div>
+      <div style="background:var(--charMid);border-radius:14px;padding:18px 20px;border-left:4px solid var(--rose);display:flex;gap:14px;align-items:flex-start">
+        <div style="font-size:20px;flex-shrink:0">⭐</div>
+        <div><div style="font-weight:700;color:var(--rose);font-size:13px;margin-bottom:4px">1 pro = ko'p novichok</div><div style="font-size:12px;color:var(--steelL)">1 ta professional xodim o'nlab novichokdan ko'ra ko'proq qiymat keltiradi.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOYIHA BOSHQARUVI -->
+<section id="s4" class="light">
+  <span class="sec-eyebrow reveal">3-4-dars</span>
+  <h2 class="sec-title dark reveal delay-1">Loyiha boshqaruvi</h2>
+  <div class="accent-rule reveal delay-1"></div>
+
+  <!-- LOYIHA BOSHQARUVI UCHBURCHAGI -->
+  <div class="reveal delay-2" style="margin-bottom:32px">
+    <div style="font-size:12px;font-weight:700;letter-spacing:0.2em;color:var(--sky);margin-bottom:16px;text-transform:uppercase">Loyiha Boshqaruvi Uchburchagi</div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:center">
+      <div style="position:relative;width:240px;height:220px;flex-shrink:0">
+        <svg viewBox="0 0 260 230" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <polygon points="130,18 18,210 242,210" fill="none" stroke="#3D8EE8" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="130" cy="18" r="20" fill="#3D8EE8"/>
+          <text x="130" y="23" text-anchor="middle" fill="white" font-size="10" font-weight="bold" font-family="Inter,sans-serif">SIFAT</text>
+          <circle cx="18" cy="210" r="20" fill="#F0A500"/>
+          <text x="18" y="215" text-anchor="middle" fill="#1c1f2e" font-size="10" font-weight="bold" font-family="Inter,sans-serif">VAQT</text>
+          <circle cx="242" cy="210" r="20" fill="#3EB87A"/>
+          <text x="242" y="215" text-anchor="middle" fill="white" font-size="10" font-weight="bold" font-family="Inter,sans-serif">PUL</text>
+          <text x="130" y="130" text-anchor="middle" fill="#7B8497" font-size="10" font-family="Inter,sans-serif">Uchalamini</text>
+          <text x="130" y="145" text-anchor="middle" fill="#7B8497" font-size="10" font-family="Inter,sans-serif">bir vaqtda</text>
+          <text x="130" y="162" text-anchor="middle" fill="#F0A500" font-size="11" font-weight="bold" font-family="Inter,sans-serif">ushlab turing!</text>
+        </svg>
+      </div>
+      <div style="flex:1;min-width:260px;display:flex;flex-direction:column;gap:10px">
+        <div style="background:#fff;border-radius:14px;padding:14px 18px;border-left:4px solid #3D8EE8;box-shadow:0 2px 12px rgba(0,0,0,0.06)">
+          <div style="font-weight:700;color:#3D8EE8;font-size:13px;margin-bottom:4px">🔵 SIFAT</div>
+          <div style="font-size:12px;color:#5a6070">Mahsulot yoki xizmat standartlari — klientning kutganiga javob berish</div>
+        </div>
+        <div style="background:#fff;border-radius:14px;padding:14px 18px;border-left:4px solid #F0A500;box-shadow:0 2px 12px rgba(0,0,0,0.06)">
+          <div style="font-weight:700;color:#F0A500;font-size:13px;margin-bottom:4px">🟠 VAQT</div>
+          <div style="font-size:12px;color:#5a6070">Belgilangan muddat — milestones va kick-off meeting bilan nazorat</div>
+        </div>
+        <div style="background:#fff;border-radius:14px;padding:14px 18px;border-left:4px solid #3EB87A;box-shadow:0 2px 12px rgba(0,0,0,0.06)">
+          <div style="font-weight:700;color:#3EB87A;font-size:13px;margin-bottom:4px">🟢 BYUDJET</div>
+          <div style="font-size:12px;color:#5a6070">Moliyaviy model — har doim 1 valyutada, ROMI 8x–12x maqsad</div>
+        </div>
+        <div style="background:#FEF9EC;border-radius:14px;padding:12px 16px;border:1px dashed #F0A500">
+          <div style="font-size:12px;color:#5a6070"><span style="font-weight:700;color:#F0A500">Qoida:</span> Birini buzilsa — qolgan ikkitasi ham ziyon ko'radi!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VASA KEMASI -->
+  <div class="big-quote reveal delay-3" style="margin-bottom:28px;background:#fff">
+    <blockquote style="color:var(--char)">"Loyiha boshida 'buni ham qo'shaylik, buni ham' deb kengaytirdik — sifat tushdi, muddat o'tdi, maqsadga erisha olmadik. Bu <strong>Vasa kemasi effekti</strong> ekan — loyiha hajmining nazoratsiz kengayishi."</blockquote>
+  </div>
+
+  <div class="three-col reveal delay-3">
+    <div class="card sky-card" style="text-align:center"><div style="font-size:42px;margin-bottom:12px">🔄</div><h3 style="font-size:17px;margin-bottom:8px">PDCA Sikli</h3><p>Plan → Do → Check → Action. Endi har bir zapuskdan so'ng retrospektiva o'tkazaman.</p></div>
+    <div class="card rose-card" style="text-align:center"><div style="font-size:42px;margin-bottom:12px">⚠️</div><h3 style="font-size:17px;margin-bottom:8px">Risk Reestri</h3><p>Har loyiha boshida: texnik, tashkiliy, tashqi — uchala turdagi xavflar ro'yxati.</p></div>
+    <div class="card sage-card" style="text-align:center"><div style="font-size:42px;margin-bottom:12px">🏁</div><h3 style="font-size:17px;margin-bottom:8px">Milestones</h3><p>Sanasiz maqsad — orzu. Endi har loyihada milestone jadvali va fin model 1 valyutada.</p></div>
+  </div>
+  <div class="insight-chip reveal delay-5">
+    <span class="spark">✦</span>
+    <span style="color:var(--char)">Agile usuli bizga mos: kichik qadamlar, tez feedback, doimiy moslashish — waterfall emas.</span>
+  </div>
+</section>
+
+<!-- STRATEGIYA -->
+<section id="s5">
+  <div class="orb" style="width:500px;height:500px;right:-100px;bottom:-100px;background:rgba(240,165,0,0.06)"></div>
+  <span class="sec-eyebrow reveal">5-6-dars</span>
+  <h2 class="sec-title reveal delay-1">Strategiya — voz kechishni o'rgandim</h2>
+  <div class="accent-rule reveal delay-1"></div>
+
+  <!-- NEGA STRATEGIYADAN BOSHLASH KERAK -->
+  <div class="reveal delay-2" style="margin-bottom:24px">
+    <div style="font-size:12px;font-weight:700;letter-spacing:0.2em;color:var(--rose);margin-bottom:14px;text-transform:uppercase">Nega strategiyadan boshlash kerak?</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+      <div style="background:var(--charMid);border-radius:14px;padding:18px 20px;border-top:3px solid var(--rose)">
+        <div style="font-size:22px;margin-bottom:8px">🌀</div>
+        <div style="font-weight:700;font-size:13px;color:var(--white);margin-bottom:6px">Tartibsiz qarorlar</div>
+        <div style="font-size:12px;color:var(--steelL)">Qarorlar tartibsiz qabul qilinadi — tizim yo'q, yo'nalish yo'q.</div>
+      </div>
+      <div style="background:var(--charMid);border-radius:14px;padding:18px 20px;border-top:3px solid var(--amber)">
+        <div style="font-size:22px;margin-bottom:8px">🎯</div>
+        <div style="font-weight:700;font-size:13px;color:var(--white);margin-bottom:6px">Fokus yo'q</div>
+        <div style="font-size:12px;color:var(--steelL)">Resurslar mayda narsalarga sochilib ketadi, asosiy ishlar qoladi.</div>
+      </div>
+      <div style="background:var(--charMid);border-radius:14px;padding:18px 20px;border-top:3px solid var(--rose)">
+        <div style="font-size:22px;margin-bottom:8px">🔥</div>
+        <div style="font-weight:700;font-size:13px;color:var(--white);margin-bottom:6px">Doimiy yong'in rejimi</div>
+        <div style="font-size:12px;color:var(--steelL)">Hamma narsa shoshilinch va muhim — hech narsa rejalashtirilmagan.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="formula reveal delay-2">
+    <div class="formula-part">Strategiya</div><div class="formula-op">=</div>
+    <div class="formula-part">Tanlov</div><div class="formula-op">+</div>
+    <div class="formula-part">E'tibor</div><div class="formula-op">+</div>
+    <div class="formula-part">Voz kechish</div>
+  </div>
+
+  <p class="reveal delay-2" style="font-size:14px;color:var(--steelL);margin-bottom:24px">Bu formulani o'rganishdan oldin men 10+ maqsad qo'yib, ko'pi oxirigacha bormas edi</p>
+
+  <div class="three-col reveal delay-3">
+    <div class="card" style="text-align:center;border-top:3px solid var(--amber)"><div class="num-big" style="margin-bottom:8px">$50k</div><div style="font-size:12px;color:var(--steelL);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px">Moliyaviy maqsad</div><p style="font-size:13px">Yillik tushum maqsadi — aniq raqam, aniq muddat</p></div>
+    <div class="card" style="text-align:center;border-top:3px solid var(--teal)"><div class="num-big" style="margin-bottom:8px">200+</div><div style="font-size:12px;color:var(--steelL);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px">O'quvchilar maqsadi</div><p style="font-size:13px">Bozor va rivojlanish bo'yicha o'lchov</p></div>
+    <div class="card" style="text-align:center;border-top:3px solid var(--sage)"><div class="num-big" style="margin-bottom:8px">SOP</div><div style="font-size:12px;color:var(--steelL);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px">Tizim maqsadi</div><p style="font-size:13px">Standart protseduralar va ichki akademiya</p></div>
+  </div>
+
+  <!-- STRATEGIK CHEGARALASH -->
+  <div class="reveal delay-4" style="margin-top:28px">
+    <div style="font-size:12px;font-weight:700;letter-spacing:0.2em;color:var(--sky);margin-bottom:14px;text-transform:uppercase">Strategik Chegaralash — 4 ta cheklov</div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+      <div style="background:var(--charMid);border-radius:14px;padding:18px 20px;border-left:4px solid var(--amber);display:flex;gap:14px">
+        <div style="font-size:24px;flex-shrink:0">💰</div>
+        <div><div style="font-weight:700;color:var(--amber);font-size:13px;margin-bottom:6px">1. Moliya</div><div style="font-size:12px;color:var(--steelL);line-height:1.6">Mavjud budjet, kassa uzilishlari, aylanma mablag'lar</div></div>
+      </div>
+      <div style="background:var(--charMid);border-radius:14px;padding:18px 20px;border-left:4px solid var(--sage);display:flex;gap:14px">
+        <div style="font-size:24px;flex-shrink:0">👥</div>
+        <div><div style="font-weight:700;color:var(--sage);font-size:13px;margin-bottom:6px">2. Odamlar</div><div style="font-size:12px;color:var(--steelL);line-height:1.6">Jamoa kompetensiyalari, xodim yollash, motivatsiya va asosiy xodimlarga bog'liqlik</div></div>
+      </div>
+      <div style="background:var(--charMid);border-radius:14px;padding:18px 20px;border-left:4px solid var(--sky);display:flex;gap:14px">
+        <div style="font-size:24px;flex-shrink:0">⚙️</div>
+        <div><div style="font-weight:700;color:var(--sky);font-size:13px;margin-bottom:6px">3. Jarayonlar</div><div style="font-size:12px;color:var(--steelL);line-height:1.6">Delegatsiya, avtomatlashtirish, qaror qabul qilish tezligi va tizim</div></div>
+      </div>
+      <div style="background:var(--charMid);border-radius:14px;padding:18px 20px;border-left:4px solid var(--lav);display:flex;gap:14px">
+        <div style="font-size:24px;flex-shrink:0">📊</div>
+        <div><div style="font-weight:700;color:var(--lav);font-size:13px;margin-bottom:6px">4. Talab / Bozor</div><div style="font-size:12px;color:var(--steelL);line-height:1.6">Bozor hajmi va raqobatchilar</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col reveal delay-4" style="margin-top:24px">
+    <!-- <div class="card" style="border-left:3px solid var(--amber)">
+      <h3 style="color:var(--amber);margin-bottom:12px">Diagnostik 12 savol — o'zimga baho berdim</h3>
+      <div class="prog-item"><div class="prog-label"><span>Biznes modeli</span><span style="color:var(--amber)">Qisman</span></div><div class="prog-bar"><div class="prog-fill" data-width="55"></div></div></div>
+      <div class="prog-item"><div class="prog-label"><span>Moliyaviy nazorat</span><span style="color:var(--amber)">Zaif</span></div><div class="prog-bar"><div class="prog-fill" data-width="30"></div></div></div>
+      <div class="prog-item"><div class="prog-label"><span>Sotuv voronkasi</span><span style="color:var(--rose)">Yo'q</span></div><div class="prog-bar"><div class="prog-fill" data-width="15"></div></div></div>
+      <div class="prog-item"><div class="prog-label"><span>Marketing strategiya</span><span style="color:var(--amber)">Qisman</span></div><div class="prog-bar"><div class="prog-fill" data-width="45"></div></div></div>
+    </div> -->
+    <div class="card" style="border-left:3px solid var(--teal)">
+      <h3 style="color:var(--teal);margin-bottom:12px">Salfetka strategiyasi — 4 blok</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="background:rgba(10,173,168,0.1);border-radius:10px;padding:12px"><div style="font-size:10px;color:var(--teal);font-weight:700;letter-spacing:0.1em;margin-bottom:6px">KIMGA?</div><div style="font-size:12px">Rahbarlar va biznes egalari</div></div>
+        <div style="background:rgba(240,165,0,0.1);border-radius:10px;padding:12px"><div style="font-size:10px;color:var(--amber);font-weight:700;letter-spacing:0.1em;margin-bottom:6px">NIMA?</div><div style="font-size:12px">Tizimli boshqaruv ta'limi</div></div>
+        <div style="background:rgba(62,184,122,0.1);border-radius:10px;padding:12px"><div style="font-size:10px;color:var(--sage);font-weight:700;letter-spacing:0.1em;margin-bottom:6px">QIYMAT?</div><div style="font-size:12px">Nazariya + amaliyot = natija</div></div>
+        <div style="background:rgba(139,111,212,0.1);border-radius:10px;padding:12px"><div style="font-size:10px;color:var(--lav);font-weight:700;letter-spacing:0.1em;margin-bottom:6px">MAQSAD?</div><div style="font-size:12px">$50k yillik tushum</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="insight-chip dark reveal delay-5">
+    <span class="spark">✦</span>
+    <span>" <em>Note:</em> Diagnostikasiz strategiya = fantaziya."</span>
+  </div>
+</section>
+
+<!-- OPERATSION TIZIM -->
+<section id="s6" class="light">
+  <span class="sec-eyebrow reveal">7-dars</span>
+  <h2 class="sec-title dark reveal delay-1">Operatsion tizim</h2>
+  <div class="accent-rule reveal delay-1"></div>
+  <div class="reveal delay-2" style="margin-bottom:32px">
+    <div style="background:var(--char);border-radius:20px;padding:28px;text-align:center">
+      <div style="font-family:'Playfair Display',serif;font-size:clamp(18px,3vw,28px);font-weight:900;color:var(--white)">XAOS — bu yomon xodimlar emas,<br>bu <span style="color:var(--amber)">TIZIM YO'QLIGI</span></div>
+    </div>
+  </div>
+
+  <!-- NAZORAT NUQTALARI -->
+  <div class="reveal delay-2" style="margin-bottom:24px">
+    <div style="background:var(--char);border-radius:18px;padding:24px 28px">
+      <div style="font-size:12px;font-weight:700;letter-spacing:0.2em;color:var(--amber);margin-bottom:16px;text-transform:uppercase">Nazorat nuqtalari — Scorecard Light</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px">
+        <div style="background:rgba(240,165,0,0.1);border-radius:12px;padding:14px 16px">
+          <div style="font-size:11px;font-weight:700;color:var(--amber);margin-bottom:6px">NIMA tekshiriladi?</div>
+          <div style="font-size:12px;color:var(--steelL)">Asosiy natijalar, raqamlar, sifat ko'rsatkichlari</div>
+        </div>
+        <div style="background:rgba(240,165,0,0.1);border-radius:12px;padding:14px 16px">
+          <div style="font-size:11px;font-weight:700;color:var(--amber);margin-bottom:6px">QACHON tekshiriladi?</div>
+          <div style="font-size:12px;color:var(--steelL)">Har kuni, haftada, oyda yoki bosqich yakunlanganda</div>
+        </div>
+        <div style="background:rgba(240,165,0,0.1);border-radius:12px;padding:14px 16px">
+          <div style="font-size:11px;font-weight:700;color:var(--amber);margin-bottom:6px">QAYSI mezonlar bo'yicha?</div>
+          <div style="font-size:12px;color:var(--steelL)">KPI, standartlar, checklistlar, sifat talablari</div>
+        </div>
+      </div>
+      <div style="background:rgba(240,165,0,0.15);border-radius:12px;padding:12px 16px;border:1px solid rgba(240,165,0,0.3)">
+        <div style="font-size:12px;color:var(--amberS);font-weight:600">⚠️ Diqqat: Nazorat doimiy va tizimli bo'lishi kerak — rahbarning esiga tushib qolganda emas!</div>
+      </div>
+      <!-- <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:10px 16px;font-size:12px;color:var(--steelL)">📊 5-7 kalit ko'rsatgichlar</div>
+        <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:10px 16px;font-size:12px;color:var(--steelL)">🔄 Jarayonlar va rollar</div>
+        <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:10px 16px;font-size:12px;color:var(--steelL)">📅 Haftalik nazorat</div>
+      </div> -->
+    </div>
+  </div>
+
+  <!-- <div class="ba-row reveal delay-3"><div class="ba-before">Muammo chiqqanda sabab izlab o'ylan o'tiraman</div><div class="ba-arrow">→</div><div class="ba-after">Endi scorecard bor — haftalik 5-7 KPI avtomatik ko'rinadi</div></div> -->
+  <div class="ba-row reveal delay-4"><div class="ba-before">Xodim muammo bilan kelardi, men yechardim</div><div class="ba-arrow">→</div><div class="ba-after">Endi yechim variantlari bilan kelishi — bu qoida</div></div>
+  <div class="ba-row reveal delay-5"><div class="ba-before">Yig'ilishlar tartibsiz, maqsadsiz ketardi</div><div class="ba-arrow">→</div><div class="ba-after">Kick-off, planyorka, haftalik, oylik</div></div>
+  <!-- <div class="ba-row reveal delay-5"><div class="ba-before">Nazorat yo'q, natijalar beqaror</div><div class="ba-arrow">→</div><div class="ba-after">7 elementli operatsion tizim — strategiya to o'sishgacha</div></div> -->
+  <div class="insight-chip reveal delay-5">
+    <span class="spark">✦</span>
+    <span style="color:var(--char)">Operatsion tizim = dvigatel. Strategiya = kompas. Ikkalasisiz ham yo'ldan chiqiladi.</span>
+  </div>
+</section>
+
+<!-- O'QITISH VA MOTIVATSIYA -->
+<section id="s7">
+  <div class="orb" style="width:400px;height:400px;left:-80px;top:-80px;background:rgba(62,184,122,0.06)"></div>
+  <span class="sec-eyebrow reveal">8-9-10-dars</span>
+  <h2 class="sec-title reveal delay-1">Motivatsiya</h2>
+  <div class="accent-rule reveal delay-1"></div>
+  <div class="two-col reveal delay-2">
+    <!-- <div class="card" style="border-top:3px solid var(--sage)">
+      <h3 style="color:var(--sage);margin-bottom:16px;font-size:16px">70-20-10 modeli</h3>
+      <div style="display:flex;gap:8px;margin-bottom:20px;align-items:flex-end">
+        <div style="background:var(--sage);border-radius:8px;flex:7;padding:16px 0;text-align:center"><div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:#fff">70%</div><div style="font-size:11px;color:rgba(255,255,255,0.8)">Real vazifa</div></div>
+        <div style="background:var(--teal);border-radius:8px;flex:2;padding:12px 0;text-align:center"><div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#fff">20%</div><div style="font-size:10px;color:rgba(255,255,255,0.8)">Coaching</div></div>
+        <div style="background:var(--steel);border-radius:8px;flex:1;padding:10px 0;text-align:center"><div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:900;color:#fff">10%</div><div style="font-size:9px;color:rgba(255,255,255,0.8)">Ta'lim</div></div>
+      </div>
+      <p style="font-size:13px;color:var(--steelL)">Endi har bir xodimga IRR (Individual Rivojlanish Rejasi) tuzaman: 1 maqsad + 2 harakat + 1 ko'rsatkich.</p>
+    </div> -->
+    <div class="card" style="border-top:3px solid var(--lav)">
+      <h3 style="color:var(--lav);margin-bottom:16px;font-size:16px">4 ta nomoddiy motivatsiya usuli</h3>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;gap:12px;align-items:flex-start"><div style="width:36px;height:36px;border-radius:10px;background:rgba(139,111,212,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🎤</div><div><div style="font-size:13px;font-weight:700;margin-bottom:3px">Kasbiy PR</div><div style="font-size:12px;color:var(--steelL)">Xodimni auditoriyaga ko'rsatish — ishonchi oshadi</div></div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><div style="width:36px;height:36px;border-radius:10px;background:rgba(61,142,232,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📚</div><div><div style="font-size:13px;font-weight:700;margin-bottom:3px">Kompaniya o'qitishi</div><div style="font-size:12px;color:var(--steelL)">Sarmoya — xarajat emas</div></div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><div style="width:36px;height:36px;border-radius:10px;background:rgba(62,184,122,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📈</div><div><div style="font-size:13px;font-weight:700;margin-bottom:3px">Karyera o'sishi</div><div style="font-size:12px;color:var(--steelL)">ORG struktura + aniq talablar</div></div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><div style="width:36px;height:36px;border-radius:10px;background:rgba(240,165,0,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🎮</div><div><div style="font-size:13px;font-weight:700;margin-bottom:3px">Geymifikatsiya</div><div style="font-size:12px;color:var(--steelL)">2 haftalik to'lov, leaderboard</div></div></div>
+      </div>
+    </div>
+  </div>
+  <!-- <div class="insight-chip dark reveal delay-5">
+    <span class="spark">✦</span>
+    <span>"Xodimni o'qitmang deb qo'rqsangiz, o'qitmagan holda shu yerda qolishsa — bu yanada xavfli!"</span>
+  </div> -->
+</section>
+
+<!-- SOTUV -->
+<section id="s8">
+  <div class="orb" style="width:400px;height:400px;right:-80px;top:50%;transform:translateY(-50%);background:rgba(62,184,122,0.06)"></div>
+  <span class="sec-eyebrow reveal">10-dars</span>
+  <h2 class="sec-title reveal delay-1">Sotuv bo'limi — tizim qurish</h2>
+  <div class="accent-rule reveal delay-1"></div>
+  <div class="reveal delay-2" style="margin-bottom:24px">
+    <div style="background:var(--charMid);border-radius:18px;padding:20px 28px"><div style="font-family:'Playfair Display',serif;font-size:clamp(14px,2vw,18px);font-style:italic;color:var(--white);line-height:1.6">"Avval sotuv bo'limi = sotuvchilar deb o'ylardim. Endi tushundim: sotuv bo'limi = tizim + odamlar + boshqaruv."</div></div>
+  </div>
+  <div class="three-col reveal delay-3" style="margin-bottom:28px">
+    <div style="background:var(--charMid);border-radius:18px;overflow:hidden">
+      <div style="background:var(--teal);padding:16px 20px"><div style="font-size:22px;margin-bottom:6px">👥</div><div style="font-weight:800;font-size:14px;color:#fff">RECRUITING</div></div>
+      <div style="padding:20px;display:flex;flex-direction:column;gap:8px">
+        <div style="background:rgba(10,173,168,0.12);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--white)">18–25 yosh, energiyali</div>
+        <div style="background:rgba(10,173,168,0.08);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--steelL)">Toshkentda yashaydi</div>
+        <div style="background:rgba(10,173,168,0.08);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--steelL)">IQ & problem solving sinovi</div>
+        <div style="background:rgba(10,173,168,0.08);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--steelL)">9 bosqichli funnel</div>
+        <div style="background:rgba(10,173,168,0.12);border-radius:10px;padding:10px 14px;font-size:12px;font-weight:700;color:var(--teal)">O'qitish — PULLIK qilish!</div>
+      </div>
+    </div>
+    <div style="background:var(--charMid);border-radius:18px;overflow:hidden">
+      <div style="background:var(--sky);padding:16px 20px"><div style="font-size:22px;margin-bottom:6px">📋</div><div style="font-weight:800;font-size:14px;color:#fff">8 TA TRENING</div></div>
+      <div style="padding:20px;display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:12px;color:var(--steelL);padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.06)">1. Fikrlash va mentalitet</div>
+        <div style="font-size:12px;color:var(--steelL);padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.06)">2. Sotuv va sotuvchi kim?</div>
+        <div style="font-size:12px;color:var(--steelL);padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.06)">3. Mijozlar va salomlashuv</div>
+        <div style="font-size:12px;color:var(--steelL);padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.06)">4. Ehtiyojni aniqlash</div>
+        <div style="font-size:12px;color:var(--steelL);padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.06)">5. Prezentatsiya</div>
+        <div style="font-size:12px;color:var(--steelL);padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.06)">6. E'tirozlarga javob</div>
+        <div style="font-size:12px;color:var(--steelL);padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.06)">7. Sotuvni yakunlash</div>
+        <div style="font-size:12px;color:var(--sky);padding:6px 0;font-weight:700">8. amoCRM bilan ishlash</div>
+      </div>
+    </div>
+    <div style="background:var(--charMid);border-radius:18px;overflow:hidden">
+      <div style="background:var(--sage);padding:16px 20px"><div style="font-size:22px;margin-bottom:6px">📊</div><div style="font-weight:800;font-size:14px;color:#fff">BOSHQARUV</div></div>
+      <div style="padding:20px;display:flex;flex-direction:column;gap:8px">
+        <div style="background:rgba(62,184,122,0.12);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--white);font-weight:700">Maosh = Baza + KPI − Jarima</div>
+        <div style="background:rgba(62,184,122,0.08);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--steelL)">amoCRM — 6 voronka qoidasi</div>
+        <div style="background:rgba(62,184,122,0.08);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--steelL)">Kunlik hisobot + leaderboard</div>
+        <div style="background:rgba(62,184,122,0.08);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--steelL)">Won/Lost lidlarga qo'ng'iroq</div>
+        <div style="background:rgba(62,184,122,0.08);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--steelL)">Avtodazvon tizimi</div>
+      </div>
+    </div>
+  </div>
+  <div class="reveal delay-4">
+    <div style="background:var(--charMid);border-radius:18px;padding:24px 28px">
+      <div style="font-size:12px;font-weight:700;letter-spacing:0.2em;color:var(--sage);margin-bottom:16px">amoCRM — 6 TA ASOSIY VORONKA QOIDASI</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        <div style="background:rgba(62,184,122,0.1);border-radius:12px;padding:12px 16px"><div style="font-size:11px;font-weight:700;color:var(--sage);margin-bottom:4px">QOIDA 1</div><div style="font-size:12px;color:var(--steelL)">Etaplar o'tgan zamonda bo'lsin</div></div>
+        <div style="background:rgba(62,184,122,0.1);border-radius:12px;padding:12px 16px"><div style="font-size:11px;font-weight:700;color:var(--sage);margin-bottom:4px">QOIDA 2</div><div style="font-size:12px;color:var(--steelL)">Lidlar faqat o'ng tomonga</div></div>
+        <div style="background:rgba(62,184,122,0.1);border-radius:12px;padding:12px 16px"><div style="font-size:11px;font-weight:700;color:var(--sage);margin-bottom:4px">QOIDA 3</div><div style="font-size:12px;color:var(--steelL)">Har aloqada "zadacha" shart</div></div>
+        <div style="background:rgba(62,184,122,0.1);border-radius:12px;padding:12px 16px"><div style="font-size:11px;font-weight:700;color:var(--sage);margin-bottom:4px">QOIDA 4</div><div style="font-size:12px;color:var(--steelL)">TEG bilan ajratish majburiy</div></div>
+        <div style="background:rgba(62,184,122,0.1);border-radius:12px;padding:12px 16px"><div style="font-size:11px;font-weight:700;color:var(--sage);margin-bottom:4px">QOIDA 5</div><div style="font-size:12px;color:var(--steelL)">Mijoz to'g'ri etapda turadi</div></div>
+        <div style="background:rgba(62,184,122,0.1);border-radius:12px;padding:12px 16px"><div style="font-size:11px;font-weight:700;color:var(--sage);margin-bottom:4px">QOIDA 6</div><div style="font-size:12px;color:var(--steelL)">Etap o'tganda karta to'ldiriladi</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="insight-chip dark reveal delay-5">
+    <span class="spark">✦</span>
+    <span>Won/Lost lidlarga qo'ng'iroq qilish!</span>
+  </div>
+</section>
+
+<!-- 5 INSIGHT -->
+<section id="s9">
+  <div class="orb" style="width:600px;height:600px;right:-150px;top:50%;transform:translateY(-50%);background:rgba(240,165,0,0.05)"></div>
+  <span class="sec-eyebrow reveal">Eng katta darslar</span>
+  <h2 class="sec-title reveal delay-1">Insightlar</h2>
+  <div class="accent-rule reveal delay-1"></div>
+  <div class="insight-grid reveal delay-2">
+    <div class="insight-item"><div class="insight-num">01</div><div><p><strong>XAOS — yomon odamlar emas, TIZIM YO'QLIGI.</strong> Har qanday muammoning ildizi — tizim yo'qligida.</p></div></div>
+    <div class="insight-item"><div class="insight-num">02</div><div><p><strong>Men bo'lmasam ham tizim ishlashi kerak.</strong> Bu Operatsion Direktor bo'lishning birinchi va asosiy belgisi.</p></div></div>
+    <div class="insight-item"><div class="insight-num">03</div><div><p><strong>Tizim odamlarga o'zini boshqarishga yordam beradi.</strong> Javobgarlik ichidan kelishi kerak.</p></div></div>
+    <div class="insight-item"><div class="insight-num">04</div><div><p><strong>Strategiya = Tanlov + E'tibor + Voz kechish.</strong> Hammasi muhim bo'lsa, hech narsa muhim emas.</p></div></div>
+    <!-- <div class="insight-item"><div class="insight-num">05</div><div><p><strong>Xodim rivojlangan — men ham o'sdim.</strong> Xodim tushgan — men ularni tortgan ekanman. Bu mas'uliyatim.</p></div></div> -->
+    <div class="insight-item"><div class="insight-num">05</div><div><p><strong>Diagnostikasiz strategiya fantaziya.</strong> 12 savol bilan o'z biznesimning haqiqiy holatini ko'rdim.</p></div></div>
+  </div>
+  <div class="reveal delay-5" style="margin-top:28px">
+    <div class="big-quote">
+      <blockquote>"Taktikasiz strategiya — g'alabaga olib boradigan eng sekin yo'l. Strategiyasiz taktika — mag'lubiyat oldidagi shovqin." — Sun Szi</blockquote>
+      <div class="src">Strategik Menejment kursi yakunida</div>
+    </div>
+  </div>
+</section>
+
+<!-- OLDIN VS KEYIN -->
+<!-- <section id="s10" class="light">
+  <span class="sec-eyebrow reveal">Kurs natijasi</span>
+  <h2 class="sec-title dark reveal delay-1">Oldin va Keyin</h2>
+  <div class="accent-rule reveal delay-1"></div>
+  <div class="reveal delay-2">
+    <div style="background:var(--white);border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08)">
+      <table class="compare-table" style="color:var(--char)">
+        <thead><tr style="background:var(--char)"><th style="color:var(--amber);text-align:left">SOHA</th><th style="color:var(--rose);text-align:left">✗ OLDIN</th><th style="color:var(--sage);text-align:left">✓ KEYIN</th></tr></thead>
+        <tbody>
+          <tr><td class="area-col">Boshqaruv</td><td class="before-col">Hamma narsa menga qarab turardi</td><td class="after-col">RACI, lavozim pasporti, delegatsiya tizimi</td></tr>
+          <tr><td class="area-col">Recruiting</td><td class="before-col">Kimdir topilsa yollardim</td><td class="after-col">9 bosqich, IQ test, qadriyatlar filteri</td></tr>
+          <tr><td class="area-col">Loyiha</td><td class="before-col">Boshlab yuborar, o'rtasida cho'kib ketardik</td><td class="after-col">Kick-off, milestones, risk reestri, retro</td></tr>
+          <tr><td class="area-col">Strategiya</td><td class="before-col">10+ maqsad, hammasi muhim edim</td><td class="after-col">3×3 model, bottleneck, salfetka strategiya</td></tr>
+          <tr><td class="area-col">Sotuv</td><td class="before-col">Sotuvchi = sotadi, nazorat yo'q</td><td class="after-col">CRM, 8 ta trening, KPI+bonus, won/lost</td></tr>
+          <tr><td class="area-col">Motivatsiya</td><td class="before-col">Maosh ko'taramiz, bo'ldi</td><td class="after-col">2 haftalik to'lov, kasbiy PR, geymifikatsiya</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section> -->
+
+<!-- KEYINGI 90 KUN -->
+<section id="s11">
+  <div class="orb" style="width:500px;height:500px;right:-100px;bottom:-100px;background:rgba(240,165,0,0.07)"></div>
+  <div class="orb" style="width:300px;height:300px;left:-60px;top:-60px;background:rgba(61,142,232,0.05)"></div>
+  <span class="sec-eyebrow reveal">Keyingi qadam</span>
+  <h2 class="sec-title reveal delay-1">Keyingi 90 kunim — o'rganilganlarni sinash</h2>
+  <div class="accent-rule reveal delay-1"></div>
+  <div class="two-col reveal delay-2">
+    <div class="roadmap">
+      <div class="roadmap-item"><div class="roadmap-dot">📋</div><div class="roadmap-content"><h4>SOP yozish</h4><p>Har bir bo'lim uchun standart protseduralar</p></div></div>
+      <div class="roadmap-item"><div class="roadmap-dot">🎯</div><div class="roadmap-content"><h4>3×3 maqsad jadvali</h4><p>Yillik, choraklik, KPI — aniq raqamlar bilan</p></div></div>
+      <div class="roadmap-item"><div class="roadmap-dot">👥</div><div class="roadmap-content"><h4>Sotuv bo'limi CRM</h4><p>amoCRM bo'yicha foydalanish darsliklar</p></div></div>
+    </div>
+    <div class="roadmap">
+      <div class="roadmap-item"><div class="roadmap-dot">📊</div><div class="roadmap-content"><h4>Scorecard tizimi</h4><p>Haftalik 5-7 KPI nazorat dashboardi</p></div></div>
+      <div class="roadmap-item"><div class="roadmap-dot">🔄</div><div class="roadmap-content"><h4>Oylik retrospektiva</h4><p>PDCA sikli — har oy Plan → Do → Check → Action</p></div></div>
+      <div class="roadmap-item"><div class="roadmap-dot">💡</div><div class="roadmap-content"><h4>IRR har bir xodim uchun</h4><p>Individual rivojlanish rejasi — 1 maqsad, 2 harakat, 1 ko'rsatkich</p></div></div>
+    </div>
+  </div>
+  <div class="reveal delay-4" style="margin-top:36px">
+    <div style="background:var(--amber);border-radius:20px;padding:28px 32px;text-align:center">
+      <div style="font-family:'Playfair Display',serif;font-size:clamp(14px,2vw,18px);font-style:italic;color:var(--char);line-height:1.6">"Fikr eksang — amal o'rasan, amal eksang — odat o'rasan, odat eksang — taqdiringni o'rasan."</div>
+      <div style="font-size:13px;color:rgba(22,25,34,0.7);margin-top:12px;font-weight:600">— Konfutsiy · Tizimli Menejment kursidan eslatma</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><span class="amber">Tizimli Menejment</span> · 2026</p>
+  <!-- <p>11 dars · 30+ insight · 1 o'zgargan tizim</p> -->
+</footer>
+
+<script>
+  const progressBar = document.getElementById('progress-bar');
+  function updateProgress() {
+    const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    progressBar.style.width = Math.min(pct, 100) + '%';
+  }
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        entry.target.querySelectorAll('.prog-fill[data-width]').forEach(bar => {
+          setTimeout(() => { bar.style.width = bar.dataset.width + '%'; }, 200);
+        });
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+  document.querySelectorAll('.prog-fill[data-width]').forEach(bar => {
+    const so = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { setTimeout(() => { bar.style.width = bar.dataset.width + '%'; }, 400); so.disconnect(); } });
+    }, { threshold: 0.1 });
+    so.observe(bar);
+  });
+  const sections = document.querySelectorAll('section[id]');
+  const dots = document.querySelectorAll('#nav-dots a');
+  function updateActiveDot() {
+    const scrollY = window.scrollY + window.innerHeight * 0.4;
+    let activeIdx = 0;
+    sections.forEach((sec, i) => { if (sec.offsetTop <= scrollY) activeIdx = i; });
+    dots.forEach((d, i) => d.classList.toggle('active', i === activeIdx));
+  }
+  window.addEventListener('scroll', () => { updateProgress(); updateActiveDot(); }, { passive: true });
+  updateActiveDot();
+</script>
+</body>
+</html>
